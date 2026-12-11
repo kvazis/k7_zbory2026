@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
  <div class="rows" id="qrows"></div>
  <h2 style="margin-top:38px">Явка по секціях</h2>
  <table class="stack" id="sect"></table>
+ <p class="sm mut" id="sectnote"></p>
 </div></section>
 
 <section class="band" id="karta"><div class="in">
@@ -225,7 +226,7 @@ function paintTop(){voted=SEC.reduce((s,x)=>s+x[2],0);owners=SEC.reduce((s,x)=>s
 $("turn").textContent=pc(voted/TOT);$("totA").textContent=f(TOT,1);
 $("meterLbl").setAttribute("aria-label","Проголосувало "+pc(voted/TOT)+" площі, поріг 50%");
 requestAnimationFrame(()=>$("meterFill").style.width=(voted/TOT*100)+"%");
-$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"власників уже проголосували"],[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"осіб (власників) уже проголосували"],[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
 $("asof").textContent=FRESH?"Дані з реєстру голосування ОСББ станом на "+ASOF+" (щойно отримано).":"Дані з реєстру голосування ОСББ станом на "+ASOF+"."+(CHECKING?" Перевіряємо оновлення…":"");}
 
 function res(q){if(q.off)return['off',"Знято"];if(q.cnt)return q.z/q.all>.5?['ok',"Прийнято"]:['no',"Не прийнято"];return q.z>need?['ok',"Прийнято"]:['no',"Поки не прийнято"]}
@@ -246,14 +247,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-n]")
 function paintRows(){$("qrows").innerHTML=Q.map(q=>{if(q.off)return `<div class="row"><span>${q.n}. ${esc(q.s)}</span><span class="mut sm">знято з голосування</span><b class="mut">—</b></div>`;
  if(q.cnt)return `<div class="row"><span>${q.n}. ${esc(q.s)} <span class="mut sm">(очно, осіб)</span></span><div class="bar"><i class="z" style="width:${q.z/q.all*100}%"></i><i class="p" style="width:${q.p/q.all*100}%"></i></div><b>${q.z} з ${q.all}</b></div>`;
  return `<div class="row"><span>${q.n}. ${esc(q.s)}</span><div class="bar" role="img" aria-label="За ${pc(q.z/TOT)}"><i class="z" style="width:${q.z/TOT*100}%"></i><i class="p" style="width:${q.p/TOT*100}%"></i></div><b>${pc(q.z/TOT)}</b></div>`}).join("");
-$("sect").innerHTML=`<thead><tr><th>Секція</th><th class="r">Загальна площа, м²</th><th class="r">Проголосувало, м²</th><th class="r">Явка</th><th class="r">Власників</th></tr></thead><tbody>`+SEC.map(s=>`<tr><td>Секція ${s[0]}</td><td class="r">${f(s[1],1)}</td><td class="r">${f(s[2],1)}</td><td class="r"><b>${pc(s[2]/s[1])}</b></td><td class="r">${s[3]}</td></tr>`).join("")+`<tr class="tot"><td>Усього</td><td class="r">${f(TOT,1)}</td><td class="r">${f(voted,1)}</td><td class="r">${pc(voted/TOT)}</td><td class="r">${owners}</td></tr></tbody>`;}
+const PV=s=>{let a=0,p=0;(MAP[s]||[]).forEach(([fl,c])=>c.forEach(x=>{if(x[1]===2)a++;else if(x[1]===1)p++}));return [a,p]};let ta=0,tp=0;
+$("sect").innerHTML=`<thead><tr><th>Секція</th><th class="r">Загальна площа, м²</th><th class="r">Проголосувало, м²</th><th class="r">Явка</th><th class="r">Проголосувало осіб</th><th class="r">Приміщень з голосами</th></tr></thead><tbody>`+SEC.map(s=>{const [a,p]=PV(String(s[0]));ta+=a;tp+=p;return `<tr><td>Секція ${s[0]}</td><td class="r">${f(s[1],1)}</td><td class="r">${f(s[2],1)}</td><td class="r"><b>${pc(s[2]/s[1])}</b></td><td class="r">${s[3]}</td><td class="r">${a+p}${p?` <span class="mut sm">(з них частково ${p})</span>`:""}</td></tr>`}).join("")+`<tr class="tot"><td>Усього</td><td class="r">${f(TOT,1)}</td><td class="r">${f(voted,1)}</td><td class="r">${pc(voted/TOT)}</td><td class="r">${owners}</td><td class="r">${ta+tp}</td></tr></tbody>`;
+$("sectnote").textContent="«Проголосувало осіб» — скільки людей проголосувало: кожен рахується один раз, навіть якщо має кілька приміщень. «Приміщень з голосами» — скільки квартир і нежитлових приміщень мають голоси, як на карті нижче; «частково» — проголосували не всі співвласники.";}
 
 let cs="4";
 $("stabs").innerHTML=Object.keys(MAP).map(s=>`<button data-s="${s}" aria-pressed="false">Секція ${s}</button>`).join("");
 function mshow(s){cs=s;document.querySelectorAll("#stabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
  const F=MAP[s];let a=0,p=0,t=0;
  $("map").innerHTML=F.map(([fl,cells])=>`<div class="fl"><span>${fl}</span>${cells.map(([n,st,nz])=>{t++;if(st===2)a++;if(st===1)p++;return `<button class="c s${st}${nz?' nz':''}" data-x="${esc(n)}" data-st="${st}" aria-label="№${esc(n)}">${esc(n)}</button>`}).join("")}</div>`).join("");
- $("mapsum").textContent=`Секція ${s}: приміщень ${t}, проголосували всі власники — ${a}, частково — ${p}, ще без голосів — ${t-a-p}. Натисніть на номер, щоб побачити статус.`;}
+ $("mapsum").textContent=`Секція ${s}: усього приміщень ${t}. Приміщень, де проголосували всі власники, — ${a}; де частина власників — ${p}; ще без голосів — ${t-a-p}. Рахуються приміщення, а не люди. Натисніть на номер, щоб побачити статус.`;}
 const ST=["голосів ще немає","проголосувала частина власників","проголосували всі власники"];
 $("stabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mshow(b.dataset.s);$("tip").textContent=""}});
 $("map").addEventListener("click",e=>{const c=e.target.closest(".c");if(c)$("tip").textContent=`№${c.dataset.x} — ${ST[+c.dataset.st]}`});

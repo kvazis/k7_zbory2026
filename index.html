@@ -226,7 +226,7 @@ function paintTop(){voted=SEC.reduce((s,x)=>s+x[2],0);owners=SEC.reduce((s,x)=>s
 $("turn").textContent=pc(voted/TOT);$("totA").textContent=f(TOT,1);
 $("meterLbl").setAttribute("aria-label","Проголосувало "+pc(voted/TOT)+" площі, поріг 50%");
 requestAnimationFrame(()=>$("meterFill").style.width=(voted/TOT*100)+"%");
-$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"осіб (власників) уже проголосували"],(voted>need?(()=>{const qs=Q.filter(q=>!q.off&&!q.cnt),ok=qs.filter(q=>q.z>need).length;return ["✓ +"+f(voted-need,1)+" м²","понад поріг 50% — явки достатньо. Прийнято питань: "+ok+" з "+qs.length+" (потрібно понад 50% площі «за»)"]})():[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"])].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"осіб (власників) уже проголосували"],(voted>need?(()=>{const qs=Q.filter(q=>!q.off),ok=qs.filter(q=>res(q)[0]==="ok").length;return ["✓ +"+f(voted-need,1)+" м²","понад поріг 50% — явки достатньо. Прийнято питань: "+ok+" з "+qs.length+" (для рішення потрібно понад 50% площі «за»)"]})():[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"])].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
 $("asof").textContent=FRESH?"Дані з реєстру голосування ОСББ станом на "+ASOF+" (щойно отримано).":"Дані з реєстру голосування ОСББ станом на "+ASOF+"."+(CHECKING?" Перевіряємо оновлення…":"");}
 
 function res(q){if(q.off)return['off',"Знято"];if(q.cnt)return q.z/q.all>.5?['ok',"Прийнято"]:['no',"Не прийнято"];return q.z>need?['ok',"Прийнято"]:['no',"Поки не прийнято"]}

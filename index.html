@@ -33,7 +33,7 @@ header .in{display:flex;gap:14px;align-items:center;padding:10px max(5vw,16px);m
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kv div{background:var(--card);border-radius:12px;padding:12px 14px}.kv b{display:block;font-size:20px;white-space:nowrap}.kv span{font-size:14px;color:var(--mut)}
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
 .stamp{display:inline-block;border:3px solid var(--blue);color:var(--blue);border-radius:10px;padding:6px 14px;font-weight:800;transform:rotate(-2deg);margin-bottom:14px}
-.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.how div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.how div{border:1px solid var(--line);border-radius:14px;padding:16px}.lst{margin:0;padding-left:18px}.lst li{margin:0 0 8px}.okb.nob{background:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .chips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.chips button.off{text-decoration:line-through;color:var(--mut)}
@@ -67,17 +67,17 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.stack td.r{text-align:start}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header><div class="in"><span class="brand">ОСББ «Калнишевського 7»</span><nav class="scroll" aria-label="Розділи"><a href="#yavka">Явка</a><a href="#pytannia">Питання</a><a href="#khid">Хід голосування</a><a href="#karta">Карта</a><a href="#koshtorys">Кошторис</a><a href="#kalk">Скільки платити</a><a href="#dokumenty">Документи</a><a href="https://t.me/+h9R4kByQnLIxYjEy" target="_blank" rel="noopener">Telegram</a></nav></div></header>
+<header><div class="in"><span class="brand">ОСББ «Калнишевського 7»</span><nav class="scroll" aria-label="Розділи"><a href="#yavka">Підсумки</a><a href="#zminy">Що зміниться</a><a href="#pytannia">Питання</a><a href="#khid">Результати</a><a href="#karta">Карта</a><a href="#koshtorys">Кошторис</a><a href="#kalk">Скільки платити</a><a href="#dokumenty">Документи</a><a href="https://t.me/+h9R4kByQnLIxYjEy" target="_blank" rel="noopener">Telegram</a></nav></div></header>
 
 <section class="band" id="yavka"><div class="in hero">
  <div>
-  <div class="stamp">Голосування триває до 30 грудня 2026</div>
-  <h1>Загальні збори 2026: для рішень потрібно більше половини площі будинку</h1>
-  <p class="mut">Очна частина відбулася 15 листопада 2026. Тепер триває письмове опитування співвласників, які не голосували на зборах. Рішення приймається, якщо «за» проголосували власники понад 50% загальної площі приміщень.</p>
+  <div class="stamp">Збори завершено</div>
+  <h1>Підсумки загальних зборів 2026</h1>
+  <p class="mut">Очна частина відбулася 15 листопада 2026, письмове опитування тривало до 30 грудня 2026 включно. Голосування завершено. Рішення вважалося прийнятим, якщо «за» проголосували власники понад 50% загальної площі приміщень. Нижче — результати за даними реєстру голосування ОСББ і що зміниться з 1 січня 2027 року. Офіційно підсумки оформлюються протоколом загальних зборів.</p>
  </div>
  <div>
   <div class="big" id="turn"></div>
-  <p style="margin:6px 0 0;font-weight:700">площі будинку вже проголосувало</p>
+  <p style="margin:6px 0 0;font-weight:700">площі будинку взяли участь у голосуванні</p>
   <div class="meter" role="img" id="meterLbl"><i id="meterFill" style="width:0"></i><b></b><span>поріг 50%</span></div>
   <div class="kv" id="kv"></div>
   <p class="sm mut" id="asof"></p>
@@ -85,11 +85,27 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band" style="background:var(--card)"><div class="in">
- <h2>Як проголосувати</h2>
+ <h2 id="zminy">Що зміниться з 1 січня 2027</h2>
+ <p class="mut">Нові внески діють за рішеннями зборів з 01.01.2027. Щомісячні внески сплачуються до 20 числа поточного місяця, з 21 числа несплачена сума вважається простроченою. Свою суму можна порахувати в <a href="#kalk">калькуляторі</a>.</p>
  <div class="how">
-  <div><h3>У ДАХ</h3><p>Відкрийте в електронній системі ДАХ опитування щодо загальних зборів, позначте «за» або «проти» по кожному питанню та підпишіть.</p><p>Ще не підключені до ДАХ? Приєднайтеся до будинку за посиланням:</p><a class="dl" href="http://dah.page.link/gVSo" target="_blank" rel="noopener" style="display:inline-flex">Приєднатися до ДАХ →</a><p class="sm mut">dah.page.link/gVSo</p></div>
-  <div><h3>Листок опитування</h3><p>Візьміть паперовий листок у консьєржа своєї секції, заповніть номер приміщення, площу, ПІБ і документ про право власності, позначте відповіді, підпишіть і передайте консьєржу.</p></div>
-  <div><h3>Строк</h3><p>До <b>30 грудня 2026</b> включно. Один власник голосує один раз: або в ДАХ, або на папері. Хто вже голосував очно 15.11, повторно не голосує.</p></div>
+  <div><h3>Щомісячні внески</h3><ul class="lst">
+   <li><b>15 грн/м²</b> — утримання будинку (п. 5)</li>
+   <li><b>4 грн/м²</b> — ремонтний фонд (п. 5)</li>
+   <li><b>4 грн/м²</b> — резервний фонд (п. 5)</li>
+   <li><b>220 грн</b> з кожної квартири чи нежитлового приміщення — фонд безпеки, консьєржі (п. 7)</li>
+   <li><b>1 300 грн</b> за кожне паркомісце — паркінг (п. 6)</li></ul>
+   <p class="sm mut">Разом за площу — 23 грн/м² на місяць, плюс 220 грн за приміщення.</p></div>
+  <div><h3>Разові внески</h3><ul class="lst">
+   <li><b>80 грн/м²</b> — фонд резервного живлення (п. 9), <b>до 31.03.2027</b>. Хто вже зробив добровільний внесок на резервне живлення до 31.12.2026, повторно не платить; надлишок з 01.04.2027 зараховується в поточні внески.</li>
+   <li><b>12 грн/м²</b> — СКУД на вхідних групах (п. 12), <b>до 31.03.2027</b></li>
+   <li><b>14 грн/м²</b> — фонд відновлення систем пожежної безпеки (п. 8), <b>до 30.06.2027</b></li></ul>
+   <p class="sm mut">Разом 106 грн/м²: для квартири 50 м² — 5 300 грн.</p></div>
+  <div><h3>Інші рішення</h3><ul class="lst">
+   <li>Затверджено звіт Правління та фінансові звіти за 2024–2025 роки (п. 2, 3).</li>
+   <li>Новий ревізор ОСББ — Рудь Олександр Геннадійович (п. 4).</li>
+   <li>ОСББ оформлює земельну ділянку під будинком, уповноважена особа — Федоров Ярослав Михайлович (п. 11).</li>
+   <li>ОСББ бере участь у міській програмі часткового відшкодування вартості систем протипожежного захисту (п. 8).</li>
+   <li><b>СКУД у ліфтах (п. 13) не прийнято</b> — забракло голосів «за», внеску 15 грн/м² не буде.</li></ul></div>
  </div>
  <div class="tg"><div><h3>Телеграм-спільнота будинку</h3><p>Новини ОСББ, обговорення питань зборів і оголошення для мешканців. Щоб приєднатися, подайте заявку за посиланням. Адміністратор напише вам і уточнить, хто ви, з якої секції та квартири: обов’язково відповідайте, інакше заявку не схвалять.</p></div><a class="dl" href="https://t.me/+h9R4kByQnLIxYjEy" target="_blank" rel="noopener">Подати заявку в Telegram →</a></div>
 </div></section>
@@ -101,9 +117,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band" id="khid" style="background:var(--card)"><div class="in">
- <h2>Хід голосування по питаннях</h2>
- <p class="mut">Частка від загальної площі будинку <span id="totA"></span> м². Риска посередині — поріг 50%, який потрібно перейти голосами «за».</p>
- <div class="legend"><span><i style="background:var(--blue)"></i>За</span><span><i style="background:var(--red)"></i>Проти</span><span><i style="background:var(--none);border:1px solid var(--line)"></i>Ще не голосували</span></div>
+ <h2>Результати по питаннях</h2>
+ <p class="mut">Частка від загальної площі будинку <span id="totA"></span> м². Риска посередині — поріг 50%, який треба було перейти голосами «за».</p>
+ <div class="legend"><span><i style="background:var(--blue)"></i>За</span><span><i style="background:var(--red)"></i>Проти</span><span><i style="background:var(--none);border:1px solid var(--line)"></i>Не голосували</span></div>
  <div class="rows" id="qrows"></div>
  <h2 style="margin-top:38px">Явка по секціях</h2>
  <table class="stack" id="sect"></table>
@@ -114,7 +130,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
  <h2>Карта голосування</h2>
  <p class="mut">Тут видно лише, чи надійшли голоси від приміщення. Як саме голосував кожен власник, на сайті не показується.</p>
  <div class="tabs" id="stabs" role="toolbar" aria-label="Секція"></div>
- <div class="legend"><span><i style="background:var(--blue)"></i>Проголосували всі власники</span><span><i style="background:var(--pale);border:1px solid var(--blue)"></i>Частина власників</span><span><i style="background:var(--none);border:1px solid var(--line)"></i>Голосів ще немає</span><span><i style="background:var(--mut);border-radius:6px"></i>округла — нежитлове</span></div>
+ <div class="legend"><span><i style="background:var(--blue)"></i>Проголосували всі власники</span><span><i style="background:var(--pale);border:1px solid var(--blue)"></i>Частина власників</span><span><i style="background:var(--none);border:1px solid var(--line)"></i>Голосів немає</span><span><i style="background:var(--mut);border-radius:6px"></i>округла — нежитлове</span></div>
  <div class="find"><input id="q" inputmode="text" placeholder="№ приміщення" aria-label="Знайти приміщення"><span id="tip" role="status"></span></div>
  <div class="map" id="map"></div>
  <p class="sm mut" id="mapsum"></p>
@@ -128,17 +144,17 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band" id="kalk"><div class="in">
- <h2>Скільки платитиме ваша квартира з 2027 року</h2>
+ <h2>Скільки платитиме ваша квартира з 1 січня 2027</h2>
  <div class="calc">
   <div>
    <label for="area">Загальна площа приміщення, м²</label><input id="area" type="number" min="1" step="0.1" value="50">
    <label for="pk">Паркомісць у власності</label><input id="pk" type="number" min="0" step="1" value="0">
-   <p class="note" style="margin-top:16px">Суми діють лише за умови, що відповідне питання буде прийнято. Сплата щомісячних внесків — до 20 числа поточного місяця.</p>
+   <p class="note" style="margin-top:16px">Внески затверджено рішеннями загальних зборів 2026 і діють з 01.01.2027. Сплата щомісячних внесків — до 20 числа поточного місяця. СКУД у ліфтах (п. 13) не прийнято, тож цього внеску немає.</p>
   </div>
   <div>
    <div class="lab" style="margin-top:0">Щомісяця</div><div class="sum" id="mon"></div>
    <table id="mtab" class="stack"></table>
-   <div class="lab">Разові внески (питання 8, 9, 12, 13)</div><div class="sum" id="one" style="font-size:clamp(28px,5vw,40px)"></div>
+   <div class="lab">Разові внески (питання 8, 9, 12)</div><div class="sum" id="one" style="font-size:clamp(28px,5vw,40px)"></div>
    <table id="otab" class="stack"></table>
   </div>
  </div>
@@ -146,7 +162,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band" id="dokumenty" style="background:var(--card)"><div class="in"><h2>Документи</h2><div id="docs"></div></div></section>
 <div id="toast" role="status" hidden></div>
-<footer class="band"><div class="in">ОСББ «Калнишевського 7» · м. Київ, вул. Петра Калнишевського, 7 · Дані голосування оновлюються правлінням.</div></footer>
+<footer class="band"><div class="in">ОСББ «Калнишевського 7» · м. Київ, вул. Петра Калнишевського, 7 · Загальні збори 2026: 15.11–30.12.2026.</div></footer>
 
 <script>
 {
@@ -227,10 +243,10 @@ function paintTop(){voted=SEC.reduce((s,x)=>s+x[2],0);owners=SEC.reduce((s,x)=>s
 $("turn").textContent=pc(voted/TOT);$("totA").textContent=f(TOT,1);
 $("meterLbl").setAttribute("aria-label","Проголосувало "+pc(voted/TOT)+" площі, поріг 50%");
 requestAnimationFrame(()=>$("meterFill").style.width=(voted/TOT*100)+"%");
-$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"осіб (власників) уже проголосували"],(voted>need?(()=>{const qs=Q.filter(q=>!q.off),ok=qs.filter(q=>res(q)[0]==="ok").length;return [ok+" з "+qs.length,"питань прийнято (для рішення потрібно понад 50% площі «за»)"]})():[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"])].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
-$("asof").textContent=FRESH?"Дані з реєстру голосування ОСББ станом на "+ASOF+" (щойно отримано).":"Дані з реєстру голосування ОСББ станом на "+ASOF+"."+(CHECKING?" Перевіряємо оновлення…":"");}
+$("kv").innerHTML=[[f(voted,1)+" м²","з "+f(TOT,1)+" м² загальної площі"],[f(owners),"осіб (власників) проголосували"],(voted>need?(()=>{const qs=Q.filter(q=>!q.off),ok=qs.filter(q=>res(q)[0]==="ok").length;return [ok+" з "+qs.length,"питань прийнято (для рішення потрібно понад 50% площі «за»)"]})():[f(need-voted,1)+" м²","ще потрібно, щоб явка перейшла 50%"])].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+$("asof").textContent=FRESH?"Дані з реєстру голосування ОСББ станом на "+ASOF+" (щойно отримано).":"Дані з реєстру голосування ОСББ станом на "+ASOF+"."+(CHECKING?" Перевіряємо дані…":"");}
 
-function res(q){if(q.off)return['off',"Знято"];if(q.cnt)return q.z/q.all>.5?['ok',"Прийнято"]:['no',"Не прийнято"];return q.z>need?['ok',"Прийнято"]:['no',"Поки не прийнято"]}
+function res(q){if(q.off)return['off',"Знято"];if(q.cnt)return q.z/q.all>.5?['ok',"Прийнято"]:['no',"Не прийнято"];return q.z>need?['ok',"Прийнято"]:['no',"Не прийнято"]}
 function paintChips(){$("chips").innerHTML=Q.map(q=>`<button data-n="${q.n}" class="${q.off?'off':res(q)[0]==="ok"?'ok':''}" aria-pressed="${q.n===curQ}">${q.n} · ${esc(q.s)}</button>`).join("")}
 let curQ=1;function show(n,scroll){const q=Q.find(x=>x.n===n)||Q[1];curQ=q.n;
  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===q.n));
@@ -239,15 +255,15 @@ let curQ=1;function show(n,scroll){const q=Q.find(x=>x.n===n)||Q[1];curQ=q.n;
  if(q.fin)h+=FIN;
  if(QDOC[q.n])h+=`<div class="lab">Документи до питання</div><div class="docs">${QDOC[q.n].map(i=>`<a class="dl" href="${ALLD[i][1]}" download>⬇ ${esc(ALLD[i][0])} (PDF)</a>`).join("")}</div>`;
  if(q.pr.length)h+=`<div class="lab">Проєкт рішення</div><div class="q">${q.pr.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
- h+=`<div class="lab">Хід голосування</div><p><span class="res ${rc}">${rt}</span></p>`;
+ h+=`<div class="lab">Результат</div><p><span class="res ${rc}">${rt}</span></p>`;
  if(q.cnt)h+=`<p>За — <b>${q.z}</b>, проти — <b>${q.p}</b> з ${q.all} очних учасників 15.11.2026 (${pc(q.z/q.all)} «за»). Поріг — більше половини учасників очної частини.</p>`;
- else if(!q.off){const n0=TOT-q.z-q.p;h+=`<div class="bar" role="img" aria-label="За ${pc(q.z/TOT)}, проти ${pc(q.p/TOT)}"><i class="z" style="width:${q.z/TOT*100}%"></i><i class="p" style="width:${q.p/TOT*100}%"></i></div><p class="sm mut">За — ${f(q.z,1)} м² (${pc(q.z/TOT)}), проти — ${f(q.p,1)} м² (${pc(q.p/TOT)}), ще не голосували — ${f(n0,1)} м² (${pc(n0/TOT)}). Для прийняття бракує ${f(Math.max(0,need-q.z+.1),1)} м² голосів «за».</p>`}
+ else if(!q.off){const n0=TOT-q.z-q.p;h+=`<div class="bar" role="img" aria-label="За ${pc(q.z/TOT)}, проти ${pc(q.p/TOT)}"><i class="z" style="width:${q.z/TOT*100}%"></i><i class="p" style="width:${q.p/TOT*100}%"></i></div><p class="sm mut">За — ${f(q.z,1)} м² (${pc(q.z/TOT)}), проти — ${f(q.p,1)} м² (${pc(q.p/TOT)}), не голосували — ${f(n0,1)} м² (${pc(n0/TOT)}).${q.z>need?"":" Для прийняття забракло "+f(Math.max(0,need-q.z),1)+" м² голосів «за»."}</p>`}
  const pi=Q.indexOf(q);h+=`<div class="chips" style="margin:22px 0 0">${pi>0?`<button data-n="${Q[pi-1].n}">← №${Q[pi-1].n}</button>`:""}${pi<Q.length-1?`<button data-n="${Q[pi+1].n}">№${Q[pi+1].n} →</button>`:""}</div>`;
  $("panel").innerHTML=h;if(scroll)$("pytannia").scrollIntoView();}
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(b){const n=+b.dataset.n;history.replaceState(null,"","#q"+n);show(n,b.closest("#panel"))}const a=e.target.closest("a[data-k]");if(a)kshow(a.dataset.k)});
 function paintRows(){paintChips();$("qrows").innerHTML=Q.map(q=>{if(q.off)return `<div class="row"><span>${q.n}. ${esc(q.s)}</span><span class="mut sm">знято з голосування</span><b class="mut">—</b></div>`;
  if(q.cnt)return `<div class="row${res(q)[0]==="ok"?" ok":""}"><span>${q.n}. ${esc(q.s)} <span class="mut sm">(очно, осіб)</span>${res(q)[0]==="ok"?' <span class="okb">Прийнято</span>':""}</span><div class="bar"><i class="z" style="width:${q.z/q.all*100}%"></i><i class="p" style="width:${q.p/q.all*100}%"></i></div><b>${q.z} з ${q.all}</b></div>`;
- return `<div class="row${res(q)[0]==="ok"?" ok":""}"><span>${q.n}. ${esc(q.s)}${res(q)[0]==="ok"?' <span class="okb">Прийнято</span>':""}</span><div class="bar" role="img" aria-label="За ${pc(q.z/TOT)}"><i class="z" style="width:${q.z/TOT*100}%"></i><i class="p" style="width:${q.p/TOT*100}%"></i></div><b>${pc(q.z/TOT)}</b></div>`}).join("");
+ return `<div class="row${res(q)[0]==="ok"?" ok":""}"><span>${q.n}. ${esc(q.s)}${res(q)[0]==="ok"?' <span class="okb">Прийнято</span>':' <span class="okb nob">Не прийнято</span>'}</span><div class="bar" role="img" aria-label="За ${pc(q.z/TOT)}"><i class="z" style="width:${q.z/TOT*100}%"></i><i class="p" style="width:${q.p/TOT*100}%"></i></div><b>${pc(q.z/TOT)}</b></div>`}).join("");
 const PV=s=>{let a=0,p=0;(MAP[s]||[]).forEach(([fl,c])=>c.forEach(x=>{if(x[1]===2)a++;else if(x[1]===1)p++}));return [a,p]};let ta=0,tp=0;
 $("sect").innerHTML=`<thead><tr><th>Секція</th><th class="r">Загальна площа, м²</th><th class="r">Проголосувало, м²</th><th class="r">Явка</th><th class="r">Проголосувало осіб</th><th class="r">Приміщень з голосами</th></tr></thead><tbody>`+SEC.map(s=>{const [a,p]=PV(String(s[0]));ta+=a;tp+=p;return `<tr><td>Секція ${s[0]}</td><td class="r">${f(s[1],1)}</td><td class="r">${f(s[2],1)}</td><td class="r"><b>${pc(s[2]/s[1])}</b></td><td class="r">${s[3]}</td><td class="r">${a+p}${p?` <span class="mut sm">(з них частково ${p})</span>`:""}</td></tr>`}).join("")+`<tr class="tot"><td>Усього</td><td class="r">${f(TOT,1)}</td><td class="r">${f(voted,1)}</td><td class="r">${pc(voted/TOT)}</td><td class="r">${owners}</td><td class="r">${ta+tp}</td></tr></tbody>`;
 $("sectnote").textContent="«Проголосувало осіб» — скільки людей проголосувало: кожен рахується один раз, навіть якщо має кілька приміщень. «Приміщень з голосами» — скільки квартир і нежитлових приміщень мають голоси, як на карті нижче; «частково» — проголосували не всі співвласники.";}
@@ -257,8 +273,8 @@ $("stabs").innerHTML=Object.keys(MAP).map(s=>`<button data-s="${s}" aria-pressed
 function mshow(s){cs=s;document.querySelectorAll("#stabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
  const F=MAP[s];let a=0,p=0,t=0;
  $("map").innerHTML=F.map(([fl,cells])=>`<div class="fl"><span>${fl}</span>${cells.map(([n,st,nz])=>{t++;if(st===2)a++;if(st===1)p++;return `<button class="c s${st}${nz?' nz':''}" data-x="${esc(n)}" data-st="${st}" aria-label="№${esc(n)}">${esc(n)}</button>`}).join("")}</div>`).join("");
- $("mapsum").textContent=`Секція ${s}: усього приміщень ${t}. Приміщень, де проголосували всі власники, — ${a}; де частина власників — ${p}; ще без голосів — ${t-a-p}. Рахуються приміщення, а не люди. Натисніть на номер, щоб побачити статус.`;}
-const ST=["голосів ще немає","проголосувала частина власників","проголосували всі власники"];
+ $("mapsum").textContent=`Секція ${s}: усього приміщень ${t}. Приміщень, де проголосували всі власники, — ${a}; де частина власників — ${p}; без голосів — ${t-a-p}. Рахуються приміщення, а не люди. Натисніть на номер, щоб побачити статус.`;}
+const ST=["голосів немає","проголосувала частина власників","проголосували всі власники"];
 $("stabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mshow(b.dataset.s);$("tip").textContent=""}});
 $("map").addEventListener("click",e=>{const c=e.target.closest(".c");if(c)$("tip").textContent=`№${c.dataset.x} — ${ST[+c.dataset.st]}`});
 $("q").addEventListener("input",()=>{const v=$("q").value.trim().toLowerCase();if(!v){$("tip").textContent="";mshow(cs);return}
@@ -273,7 +289,7 @@ function kshow(k){document.querySelectorAll("#ktabs button").forEach(b=>b.setAtt
 $("ktabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)kshow(b.dataset.kk)});kshow("house");
 function calc(){const A=Math.max(0,parseFloat($("area").value)||0),P=Math.max(0,parseInt($("pk").value)||0);
  const M=[["Утримання будинку, 15 грн/м² (п. 5)",15*A],["Ремонтний фонд, 4 грн/м² (п. 5)",4*A],["Резервний фонд, 4 грн/м² (п. 5)",4*A],["Фонд безпеки, 220 грн/приміщення (п. 7)",220]];if(P)M.push(["Паркінг, 1 300 грн × "+P+" (п. 6)",1300*P]);
- const O=[["Пожежна безпека, 14 грн/м² (п. 8)",14*A,"до 30.06.2027"],["Резервне живлення, 80 грн/м² (п. 9)",80*A,"до 31.03.2027"],["СКУД на входах, 12 грн/м² (п. 12)",12*A,"до 31.03.2027"],["СКУД у ліфтах, 15 грн/м² (п. 13)",15*A,"до 30.06.2027"]];
+ const O=[["Резервне живлення, 80 грн/м² (п. 9)",80*A,"до 31.03.2027"],["СКУД на входах, 12 грн/м² (п. 12)",12*A,"до 31.03.2027"],["Пожежна безпека, 14 грн/м² (п. 8)",14*A,"до 30.06.2027"]];
  $("mon").textContent=f(M.reduce((s,x)=>s+x[1],0),2)+" грн";$("one").textContent=f(O.reduce((s,x)=>s+x[1],0),2)+" грн";
  $("mtab").innerHTML=`<thead><tr><th>Внесок</th><th class="r">грн/міс.</th></tr></thead><tbody>`+M.map(x=>`<tr><td>${esc(x[0])}</td><td class="r">${f(x[1],2)}</td></tr>`).join("")+`</tbody>`;
  $("otab").innerHTML=`<thead><tr><th>Внесок</th><th class="r">Сума, грн</th><th class="r">Строк</th></tr></thead><tbody>`+O.map(x=>`<tr><td>${esc(x[0])}</td><td class="r">${f(x[1],2)}</td><td class="r">${x[2]}</td></tr>`).join("")+`</tbody><tfoot><tr><td colspan="3" class="sm mut">Добровільний внесок на резервне живлення, сплачений до 31.12.2026, зараховується в п. 9.</td></tr></tfoot>`;
